@@ -107,7 +107,18 @@ function switchTab(name, el) {
   document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
   el.classList.add('active');
   document.getElementById(name).classList.add('active');
-  if (name === 'admin') loadAdmin();
+  if (name === 'admin') {
+    var pass = prompt('პაროლი:');
+    if (pass !== '1111') {
+      alert('პაროლი არასწორია!');
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      document.querySelector('.tab').classList.add('active');
+      document.getElementById('cashier').classList.add('active');
+      return;
+    }
+    loadAdmin();
+  }
   if (name === 'history') loadHistory();
 }
 
